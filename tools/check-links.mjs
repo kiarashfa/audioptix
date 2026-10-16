@@ -55,7 +55,7 @@ const pages = (await readdir(ROOT, { withFileTypes: true }))
 let checked = 0;
 const problems = [];
 
-for (const page of [...pages, 'site.webmanifest', 'robots.txt', 'sitemap.xml', 'music/tracks.json']) {
+for (const page of [...pages, 'site.webmanifest', 'robots.txt', 'sitemap-index.xml', 'music/tracks.json']) {
   if (!(await exists(page))) { problems.push([page, page, 'file is referenced by the build but missing']); continue; }
   const text = await readFile(join(ROOT, page), 'utf8');
 
@@ -75,7 +75,7 @@ for (const page of [...pages, 'site.webmanifest', 'robots.txt', 'sitemap.xml', '
   } else if (page === 'robots.txt') {
     // Only the Sitemap directive is a real reference; the rest is commentary.
     urls = [...text.matchAll(/^\s*Sitemap:\s*(\S+)\s*$/gim)].map((m) => m[1]);
-  } else if (page === 'sitemap.xml') {
+  } else if (page === 'sitemap-index.xml') {
     urls = [...text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   }
 

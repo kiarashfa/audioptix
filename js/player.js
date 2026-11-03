@@ -807,7 +807,7 @@ function SettingsDrawer({
     min: 0.6,
     max: 2.5,
     step: 0.05,
-    unit: "\xD7",
+    unit: "×",
     onChange: v => setTweak('sensitivity', v),
     theme: theme,
     format: v => v.toFixed(2)
@@ -881,7 +881,7 @@ function PlaylistDrawer({
       fontFamily: theme.metaFont,
       color: theme.dim
     }
-  }, "Queue \xB7 ", tracks.length), /*#__PURE__*/React.createElement("button", {
+  }, "Queue · ", tracks.length), /*#__PURE__*/React.createElement("button", {
     className: "sp-x",
     onClick: onClose,
     style: {
@@ -960,7 +960,7 @@ function PlaylistDrawer({
       fontFamily: theme.metaFont,
       fontSize: 9
     }
-  }, "\u266A")), /*#__PURE__*/React.createElement("div", {
+  }, "♪")), /*#__PURE__*/React.createElement("div", {
     className: "pl-info"
   }, /*#__PURE__*/React.createElement("div", {
     className: "pl-title",
@@ -1086,7 +1086,7 @@ function AboutDrawer({
     "aria-hidden": "true"
   }, /*#__PURE__*/React.createElement("path", {
     d: "M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"
-  })), "Donate \xB7 PayPal"), /*#__PURE__*/React.createElement("a", {
+  })), "Donate · PayPal"), /*#__PURE__*/React.createElement("a", {
     className: "about-chip",
     style: supportChipStyle,
     href: "https://www.buymeacoffee.com/kiarashfa",
@@ -1117,7 +1117,7 @@ function AboutDrawer({
       fontFamily: theme.metaFont,
       color: theme.dim
     }
-  }, "\xA9 ", COPYRIGHT_YEARS, " Kiarash Farajzadehahary. Released under the KFA Source-Available License 1.0.")))));
+  }, "© ", COPYRIGHT_YEARS, " Kiarash Farajzadehahary. Released under the KFA Source-Available License 1.0.")))));
 }
 
 // ──────────────────────────────────────────────────────────────────────
@@ -1801,7 +1801,7 @@ function App() {
       fontFamily: theme.metaFont,
       color: theme.accent
     }
-  }, "\u26A0 ", error)))), /*#__PURE__*/React.createElement(SettingsDrawer, {
+  }, "⚠ ", error)))), /*#__PURE__*/React.createElement(SettingsDrawer, {
     open: settingsOpen,
     onClose: () => setSettingsOpen(false),
     theme: theme,
@@ -1821,6 +1821,6 @@ function App() {
       background: theme.accent,
       opacity: isPlaying ? 1 : 0.3
     }
-  }), "AUDIO SPECTRUM \xB7 ", t.barCount, " BANDS \xB7 FFT 1024"));
+  }), "AUDIO SPECTRUM · ", t.barCount, " BANDS · FFT 1024"));
 }
 ReactDOM.createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(App, null));

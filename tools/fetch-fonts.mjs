@@ -1,5 +1,5 @@
 // tools/fetch-fonts.mjs
-// Mirrors the exact font faces the site uses from Google Fonts into fonts/,
+// Mirrors the exact font faces the site uses from Google Fonts into public/fonts/,
 // then writes a single fonts.css that points at the local copies.
 //
 // Only the faces actually referenced by player.jsx are fetched, and only the
@@ -8,7 +8,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
-const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const ROOT = new URL('../public/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 
 // Modern UA so Google serves woff2.
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
@@ -88,7 +88,7 @@ async function main() {
   }
 
   await writeFile(join(ROOT, 'fonts', 'fonts.css'), out.join('\n'), 'utf8');
-  console.log(`Wrote fonts/fonts.css with ${kept} faces (skipped ${skipped} non-latin subsets).`);
+  console.log(`Wrote public/fonts/fonts.css with ${kept} faces (skipped ${skipped} non-latin subsets).`);
 }
 
 main().catch((err) => { console.error(err); process.exit(1); });

@@ -1,10 +1,10 @@
 """tools/mark.py
 
 The AudiOptix mark: the beamed eighth-note pair already used as the site's
-inline SVG favicon. Kept in one place so favicon.svg, the PNG icon set and the
-social images are all cut from the same geometry.
+inline SVG favicon. Kept in one place so favicon.svg and the PNG icon set are
+all cut from the same geometry.
 
-The source of truth is the SVG path below, taken verbatim from index.html.
+The source of truth is the SVG path below, taken verbatim from public/index.html.
 `mark_polygon()` flattens it (including the two arcs that form the note heads)
 into a point list any rasteriser can fill.
 """

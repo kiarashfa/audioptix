@@ -6,17 +6,22 @@
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "build": "npm run js && npm run sitemap",
-    "js": "babel js/player.jsx --out-file js/player.js",
+    "js": "babel public/js/player.jsx --out-file public/js/player.js",
     "sitemap": "node tools/make-sitemap.mjs",
-    "watch": "babel js/player.jsx --out-file js/player.js --watch",
+    "watch": "babel public/js/player.jsx --out-file public/js/player.js --watch",
     "fonts": "node tools/fetch-fonts.mjs",
     "icons": "python tools/make-icons.py",
+    "brand": "node scripts/brand/brand.ts",
     "assets": "npm run fonts && npm run icons",
     "check-links": "node tools/check-links.mjs"
+  },
+  "engines": {
+    "node": ">=22.18.0"
   },
   "devDependencies": {
     "@babel/cli": "^8.1.0",
     "@babel/core": "^8.1.0",
-    "@babel/preset-react": "^8.0.1"
+    "@babel/preset-react": "^8.0.1",
+    "playwright-core": "^1.64.1"
   }
 }

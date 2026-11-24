@@ -1,5 +1,5 @@
 // tools/check-links.mjs
-// Walks every page plus the manifest and confirms each internal reference
+// Walks every page in public/ plus the manifest and confirms each internal reference
 // resolves to a file that exists, and that each absolute URL pointing at this
 // site maps to one too. Catches renamed assets, typos, and base-path mistakes.
 //
@@ -10,7 +10,7 @@
 import { readdir, readFile, access } from 'node:fs/promises';
 import { join, posix } from 'node:path';
 
-const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const ROOT = new URL('../public/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const ORIGIN = 'https://kiarashfa.github.io';
 const BASE = '/audioptix/';
 
@@ -30,7 +30,7 @@ function candidates(text) {
   return [...out];
 }
 
-/** Map a URL as it appears in a page to a repo-relative file path, or null to skip. */
+/** Map a URL as it appears in a page to a path relative to public/, or null to skip. */
 function toFile(url, pageBase) {
   if (/^(?:data:|mailto:|tel:|#|javascript:)/i.test(url)) return null;
   if (/^https?:\/\//i.test(url)) {

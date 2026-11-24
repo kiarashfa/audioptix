@@ -1,5 +1,5 @@
 // tools/make-sitemap.mjs
-// Generates sitemap-index.xml by scanning the deploy root for pages, so it cannot
+// Generates public/sitemap-index.xml by scanning public/ (the deploy root) for pages, so it cannot
 // drift out of date the way a hand-maintained list does. Runs as part of
 // `npm run build`.
 //
@@ -9,7 +9,7 @@
 import { readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const ROOT = new URL('../public/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const SITE_URL = 'https://kiarashfa.github.io/audioptix/';
 
 // Error pages are served by the host on failure; they are not content.

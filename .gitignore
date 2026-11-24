@@ -4,5 +4,4 @@
 
 # build tooling
 node_modules/
-tools/.fontcache/
 __pycache__/

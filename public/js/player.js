@@ -19,7 +19,7 @@ const COPYRIGHT_YEARS = (() => {
 // Bundled tracks live here, described by music/tracks.json.
 const MUSIC_DIR = 'music/';
 const TWEAK_DEFAULTS = {
-  theme: "noir",
+  theme: 'noir',
   barCount: 72,
   sensitivity: 1.4,
   smoothing: 0.78,
@@ -45,16 +45,16 @@ function useTweaks(defaults) {
 }
 const THEMES = {
   noir: {
-    name: "Noir",
-    bg: "#0a0907",
-    panel: "rgba(20,18,15,0.55)",
-    fg: "#f4ede0",
-    dim: "rgba(244,237,224,0.55)",
-    faint: "rgba(244,237,224,0.18)",
-    accent: "#e8c890",
-    barTop: "#f4ede0",
-    barBottom: "#7a6a4f",
-    glow: "rgba(232,200,144,0.30)",
+    name: 'Noir',
+    bg: '#0a0907',
+    panel: 'rgba(20,18,15,0.55)',
+    fg: '#f4ede0',
+    dim: 'rgba(244,237,224,0.55)',
+    faint: 'rgba(244,237,224,0.18)',
+    accent: '#e8c890',
+    barTop: '#f4ede0',
+    barBottom: '#7a6a4f',
+    glow: 'rgba(232,200,144,0.30)',
     titleFont: "'Cormorant Garamond', 'Times New Roman', serif",
     titleWeight: 500,
     titleItalic: true,
@@ -62,16 +62,16 @@ const THEMES = {
     bodyFont: "'Inter Tight', system-ui, sans-serif"
   },
   brutalist: {
-    name: "Editorial",
-    bg: "#ededea",
-    panel: "rgba(255,255,255,0.0)",
-    fg: "#0c0c0c",
-    dim: "rgba(12,12,12,0.55)",
-    faint: "rgba(12,12,12,0.15)",
-    accent: "#ff3b00",
-    barTop: "#0c0c0c",
-    barBottom: "#0c0c0c",
-    glow: "rgba(255,59,0,0.0)",
+    name: 'Editorial',
+    bg: '#ededea',
+    panel: 'rgba(255,255,255,0.0)',
+    fg: '#0c0c0c',
+    dim: 'rgba(12,12,12,0.55)',
+    faint: 'rgba(12,12,12,0.15)',
+    accent: '#ff3b00',
+    barTop: '#0c0c0c',
+    barBottom: '#0c0c0c',
+    glow: 'rgba(255,59,0,0.0)',
     titleFont: "'Bodoni Moda', 'Times New Roman', serif",
     titleWeight: 700,
     titleItalic: false,
@@ -79,16 +79,16 @@ const THEMES = {
     bodyFont: "'Inter Tight', system-ui, sans-serif"
   },
   retro: {
-    name: "Hi-Fi",
-    bg: "#1a1410",
-    panel: "rgba(40,28,18,0.5)",
-    fg: "#fbe2b3",
-    dim: "rgba(251,226,179,0.55)",
-    faint: "rgba(251,226,179,0.18)",
-    accent: "#ffaa3b",
-    barTop: "#ffd078",
-    barBottom: "#c25a14",
-    glow: "rgba(255,170,59,0.40)",
+    name: 'Hi-Fi',
+    bg: '#1a1410',
+    panel: 'rgba(40,28,18,0.5)',
+    fg: '#fbe2b3',
+    dim: 'rgba(251,226,179,0.55)',
+    faint: 'rgba(251,226,179,0.18)',
+    accent: '#ffaa3b',
+    barTop: '#ffd078',
+    barBottom: '#c25a14',
+    glow: 'rgba(255,170,59,0.40)',
     titleFont: "'DM Serif Display', 'Times New Roman', serif",
     titleWeight: 400,
     titleItalic: false,
@@ -937,8 +937,8 @@ function PlaylistDrawer({
     className: `pl-item ${i === currentIndex ? 'on' : ''}`,
     onClick: () => onPick(i),
     style: {
-      background: i === currentIndex ? hexToRgba(theme.accent, 0.10) : 'transparent',
-      borderColor: i === currentIndex ? hexToRgba(theme.accent, 0.30) : 'transparent'
+      background: i === currentIndex ? hexToRgba(theme.accent, 0.1) : 'transparent',
+      borderColor: i === currentIndex ? hexToRgba(theme.accent, 0.3) : 'transparent'
     }
   }, /*#__PURE__*/React.createElement("div", {
     className: "pl-num",
@@ -1255,7 +1255,9 @@ function App() {
     for (const f of audioFiles) {
       try {
         newTracks.push(await trackFromFile(f));
-      } catch (e) {/* skip */}
+      } catch (e) {
+        /* skip */
+      }
     }
     setTracks(prev => {
       const next = [...prev, ...newTracks];
@@ -1495,7 +1497,7 @@ function App() {
     className: "ambient",
     "aria-hidden": "true",
     style: {
-      background: theme.name === 'Editorial' ? 'none' : `radial-gradient(60% 50% at 50% 60%, ${hexToRgba(theme.accent, 0.10)} 0%, transparent 70%)`
+      background: theme.name === 'Editorial' ? 'none' : `radial-gradient(60% 50% at 50% 60%, ${hexToRgba(theme.accent, 0.1)} 0%, transparent 70%)`
     }
   }), dragOver && /*#__PURE__*/React.createElement("div", {
     className: "drop-overlay",

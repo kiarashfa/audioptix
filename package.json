@@ -13,7 +13,9 @@
     "icons": "python tools/make-icons.py",
     "brand": "node scripts/brand/brand.ts",
     "assets": "npm run fonts && npm run icons",
-    "check-links": "node tools/check-links.mjs"
+    "check-links": "node tools/check-links.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "engines": {
     "node": ">=22.18.0"
@@ -22,6 +24,7 @@
     "@babel/cli": "^8.1.0",
     "@babel/core": "^8.1.0",
     "@babel/preset-react": "^8.0.1",
-    "playwright-core": "^1.64.1"
+    "playwright-core": "^1.64.1",
+    "prettier": "3.9.10"
   }
 }

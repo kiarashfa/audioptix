@@ -14,7 +14,11 @@ const ROOT = new URL('../public/', import.meta.url).pathname.replace(/^\/([A-Za-
 const ORIGIN = 'https://kiarashfa.github.io';
 const BASE = '/audioptix/';
 
-const exists = (rel) => access(join(ROOT, rel)).then(() => true, () => false);
+const exists = (rel) =>
+  access(join(ROOT, rel)).then(
+    () => true,
+    () => false,
+  );
 
 // Attributes worth following, plus the meta tags that carry asset URLs.
 const PATTERNS = [
@@ -34,13 +38,15 @@ function candidates(text) {
 function toFile(url, pageBase) {
   if (/^(?:data:|mailto:|tel:|#|javascript:)/i.test(url)) return null;
   if (/^https?:\/\//i.test(url)) {
-    if (!url.startsWith(ORIGIN)) return null;           // genuinely external
+    if (!url.startsWith(ORIGIN)) return null; // genuinely external
     let path = url.slice(ORIGIN.length);
-    if (!path.startsWith(BASE)) return { rel: null, why: `absolute URL misses the base path ${BASE}` };
+    if (!path.startsWith(BASE))
+      return { rel: null, why: `absolute URL misses the base path ${BASE}` };
     path = path.slice(BASE.length);
     return { rel: path === '' ? 'index.html' : path };
   }
-  if (url.startsWith('/')) return { rel: null, why: 'root-absolute path breaks under the base path' };
+  if (url.startsWith('/'))
+    return { rel: null, why: 'root-absolute path breaks under the base path' };
   let rel = posix.normalize(posix.join(pageBase, url)).replace(/^\.\//, '');
   if (rel === '' || rel === '.') rel = 'index.html';
   if (rel.endsWith('/')) rel += 'index.html';
@@ -55,8 +61,17 @@ const pages = (await readdir(ROOT, { withFileTypes: true }))
 let checked = 0;
 const problems = [];
 
-for (const page of [...pages, 'site.webmanifest', 'robots.txt', 'sitemap-index.xml', 'music/tracks.json']) {
-  if (!(await exists(page))) { problems.push([page, page, 'file is referenced by the build but missing']); continue; }
+for (const page of [
+  ...pages,
+  'site.webmanifest',
+  'robots.txt',
+  'sitemap-index.xml',
+  'music/tracks.json',
+]) {
+  if (!(await exists(page))) {
+    problems.push([page, page, 'file is referenced by the build but missing']);
+    continue;
+  }
   const text = await readFile(join(ROOT, page), 'utf8');
 
   // A <base> tag reroots every relative URL on that page.
@@ -83,12 +98,17 @@ for (const page of [...pages, 'site.webmanifest', 'robots.txt', 'sitemap-index.x
     const mapped = toFile(url, page === 'music/tracks.json' ? '.' : pageBase);
     if (!mapped) continue;
     checked++;
-    if (!mapped.rel) { problems.push([page, url, mapped.why]); continue; }
+    if (!mapped.rel) {
+      problems.push([page, url, mapped.why]);
+      continue;
+    }
     if (!(await exists(mapped.rel))) problems.push([page, url, `no such file: ${mapped.rel}`]);
   }
 }
 
-console.log(`Checked ${checked} internal reference(s) across ${pages.length} page(s) + manifest/robots/sitemap/tracks.`);
+console.log(
+  `Checked ${checked} internal reference(s) across ${pages.length} page(s) + manifest/robots/sitemap/tracks.`,
+);
 if (problems.length) {
   console.error(`\n${problems.length} broken reference(s):`);
   for (const [where, url, why] of problems) console.error(`  ${where}: ${url}\n      ${why}`);

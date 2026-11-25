@@ -18,9 +18,11 @@ Drag and drop your tracks to build a playlist. It reads embedded cover art and t
 
 Under the hood, it is a React app compiled ahead of time with Babel and served as static files. It reads tags and cover art with jsmediatags and draws its visualizer on a canvas from the Web Audio analyser.
 
-## License
+## License and credits
 
 The code is released under the [KFA Source-Available License 1.0](LICENSE). It is **source-available, not open source**: you can read it, fork it and run it privately, but deploying it, modifying it and commercial use need written permission.
+
+Third-party software, data and media are credited in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ---
 

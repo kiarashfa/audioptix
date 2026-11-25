@@ -61,9 +61,6 @@
     />
     <link rel="stylesheet" href="fonts/fonts.css" />
 
-    <link rel="preconnect" href="https://unpkg.com" crossorigin />
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-
     <style>
       *,
       *::before,
@@ -1014,27 +1011,13 @@
   <body>
     <div id="root"></div>
 
-    <!-- Production builds, and player.jsx is transpiled ahead of time by
-     `npm run build` into player.js, so no in-browser Babel is shipped.
-     defer keeps all four off the critical path and preserves execution order. -->
-    <script
-      defer
-      src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"
-      integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      defer
-      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"
-      integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      defer
-      src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"
-      integrity="sha384-JpTt7qxVx1X/pHeYiCfqFdKRu2HF1MBGr1kEXtbNIGwwryGWMbbW78onU3bdkAHZ"
-      crossorigin="anonymous"
-    ></script>
+    <!-- Production builds of React and jsmediatags, served from public/vendor, and
+     player.jsx is transpiled ahead of time by `npm run build` into player.js,
+     so no in-browser Babel is shipped. defer keeps all four off the critical
+     path and preserves execution order. -->
+    <script defer src="vendor/react/18.3.1/react.production.min.js"></script>
+    <script defer src="vendor/react-dom/18.3.1/react-dom.production.min.js"></script>
+    <script defer src="vendor/jsmediatags/3.9.5/jsmediatags.min.js"></script>
     <script defer src="js/player.js"></script>
 
     <script async src="js/analytics.js"></script>

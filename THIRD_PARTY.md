@@ -4,7 +4,7 @@ AudiOptix includes or relies on the third-party material listed here. Each item 
 
 ## Software
 
-Loaded in the browser from the unpkg CDN, pinned to an exact version with a Subresource Integrity hash. jsmediatags is loaded from cdnjs.
+Bundled in `public/vendor/`: unchanged copies of the published production builds at the exact versions below, each with its license file next to it. The site serves them itself, so it makes no request to a CDN.
 
 | Name | Used for | License |
 | --- | --- | --- |

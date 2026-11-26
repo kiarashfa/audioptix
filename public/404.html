@@ -148,6 +148,25 @@
         width: min(320px, 70vw);
         margin: 34px auto 0;
       }
+      .legal {
+        margin: 26px 0 0;
+      }
+      .legal button {
+        padding: 0;
+        border: 0;
+        background: none;
+        font-family: var(--meta-font);
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--dim);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+      .legal button:hover {
+        color: var(--fg);
+      }
       .bars span {
         flex: 1;
         border-radius: 2px 2px 0 0;
@@ -205,9 +224,11 @@
           ><span style="height: 29%"></span><span style="height: 36%"></span>
           <span style="height: 22%"></span><span style="height: 15%"></span>
         </div>
+        <p class="legal"><button type="button" data-consent-open>Cookie settings</button></p>
       </main>
     </div>
 
-    <script async src="js/analytics.js"></script>
+    <script src="measurement-id.js"></script>
+    <script src="consent.js" defer></script>
   </body>
 </html>

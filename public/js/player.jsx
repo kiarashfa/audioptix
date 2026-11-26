@@ -918,12 +918,53 @@ function AboutDrawer({ open, onClose, theme }) {
         </button>
       </header>
       <div className="about-body">
-        <p className="about-text" style={{ color: theme.dim }}>
-          <span style={{ color: theme.fg }}>AudiOptix</span> is an evolving music visualizer. Drop
-          in your MP3s and watch them move: pick a theme, tune the bars, and let it run. Everything
-          happens right here in your browser: no uploads, no accounts, and your files never leave
-          your device.
-        </p>
+        <div className="about-main">
+          <p className="about-text" style={{ color: theme.dim }}>
+            <span style={{ color: theme.fg }}>AudiOptix</span> is an evolving music visualizer. Drop
+            in your MP3s and watch them move: pick a theme, tune the bars, and let it run.
+            Everything happens right here in your browser.
+          </p>
+          <section id="privacy" className="about-group">
+            <span
+              className="about-group-label"
+              style={{ fontFamily: theme.metaFont, color: theme.dim }}
+            >
+              Privacy
+            </span>
+            <p className="about-note" style={{ fontFamily: theme.metaFont, color: theme.dim }}>
+              AudiOptix has no server and no accounts. Your audio files stay on your device and are
+              never uploaded.
+            </p>
+            <p className="about-note" style={{ fontFamily: theme.metaFont, color: theme.dim }}>
+              <strong style={{ color: theme.fg, fontWeight: 600 }}>Analytics.</strong> If you accept
+              analytics in the cookie bar, Google Analytics counts visits to this site: the page,
+              which part of the world you visit from and your browser type. It never receives your
+              audio files, and if you decline it is not loaded at all. One answer covers every
+              project on kiarashfa.github.io. You can change it at any time:{' '}
+              <button
+                type="button"
+                className="about-inline"
+                style={{ color: theme.accent }}
+                data-consent-open
+              >
+                Cookie settings
+              </button>
+              .
+            </p>
+            <p className="about-note" style={{ fontFamily: theme.metaFont, color: theme.dim }}>
+              Questions about privacy? Open an issue on{' '}
+              <a
+                href="https://github.com/kiarashfa/audioptix/issues"
+                target="_blank"
+                rel="noopener"
+                style={{ color: theme.accent }}
+              >
+                GitHub
+              </a>{' '}
+              or write to kiarashfa@gmail.com.
+            </p>
+          </section>
+        </div>
         <div className="about-links">
           <div className="about-group">
             <span
@@ -988,6 +1029,19 @@ function AboutDrawer({ open, onClose, theme }) {
                 </svg>
                 Buy Me a Coffee
               </a>
+            </div>
+          </div>
+          <div className="about-group">
+            <span
+              className="about-group-label"
+              style={{ fontFamily: theme.metaFont, color: theme.dim }}
+            >
+              Privacy
+            </span>
+            <div className="about-group-row">
+              <button type="button" className="about-chip" style={chipStyle} data-consent-open>
+                Cookie settings
+              </button>
             </div>
           </div>
           <div className="about-group">
@@ -1061,6 +1115,39 @@ function App() {
     const tag = document.querySelector('meta[name="theme-color"]');
     if (tag) tag.setAttribute('content', theme.bg);
   }, [theme.bg]);
+
+  // The cookie bar reads data-theme on the root element to pick its light or dark palette.
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme.name === 'Editorial' ? 'light' : 'dark';
+  }, [theme.name]);
+
+  // #privacy has no page of its own: it opens the About drawer scrolled to the Privacy section.
+  useEffect(() => {
+    const reveal = () => {
+      const target = document.getElementById('privacy');
+      const body = target && target.closest('.about-body');
+      if (!body) return;
+      body.scrollTop += target.getBoundingClientRect().top - body.getBoundingClientRect().top;
+    };
+    const openPrivacy = () => {
+      setAboutOpen(true);
+      reveal();
+      setTimeout(reveal, 450);
+    };
+    const onHash = () => {
+      if (window.location.hash === '#privacy') openPrivacy();
+    };
+    const onClick = (e) => {
+      if (e.target instanceof Element && e.target.closest('a[href="#privacy"]')) openPrivacy();
+    };
+    onHash();
+    window.addEventListener('hashchange', onHash);
+    document.addEventListener('click', onClick);
+    return () => {
+      window.removeEventListener('hashchange', onHash);
+      document.removeEventListener('click', onClick);
+    };
+  }, []);
 
   // Build a track from a File/Blob
   const trackFromFile = useCallback(async (file, fallbackName) => {

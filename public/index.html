@@ -919,9 +919,14 @@
         overflow-y: auto;
         min-height: 0;
       }
-      .about-text {
+      .about-main {
         flex: 1 1 300px;
         min-width: 240px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .about-text {
         margin: 0;
         font-size: 12px;
         line-height: 1.75;
@@ -977,6 +982,26 @@
         line-height: 1.7;
         letter-spacing: 0.04em;
       }
+      .about-note a,
+      .about-inline {
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      .about-inline {
+        padding: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        letter-spacing: inherit;
+        cursor: pointer;
+      }
+      button.about-chip {
+        background: none;
+        cursor: pointer;
+      }
+      button.about-chip:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
 
       /* ── Footer ─────────────────────────────────── */
       .footer-caption {
@@ -1020,6 +1045,7 @@
     <script defer src="vendor/jsmediatags/3.9.5/jsmediatags.min.js"></script>
     <script defer src="js/player.js"></script>
 
-    <script async src="js/analytics.js"></script>
+    <script src="measurement-id.js"></script>
+    <script src="consent.js" defer></script>
   </body>
 </html>

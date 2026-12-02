@@ -10,10 +10,10 @@
      ever moves to a custom domain. -->
     <base href="/audioptix/" />
 
-    <title>Track not found, AudiOptix</title>
+    <title>Not found · AudiOptix</title>
     <meta
       name="description"
-      content="That page is not in the queue. Head back to the AudiOptix player."
+      content="There is no page at this address. That page is not in the queue."
     />
     <meta name="robots" content="noindex" />
 
@@ -55,48 +55,42 @@
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
       }
-      .stage {
+      .nf {
         position: relative;
         min-height: 100vh;
         display: flex;
-        flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 32px 20px;
-        text-align: center;
+        gap: clamp(32px, 7vw, 90px);
+        padding: 32px 24px 64px;
         overflow: hidden;
       }
-      .ambient {
+      .nf-ambient {
         position: absolute;
         inset: 0;
         pointer-events: none;
         background: radial-gradient(
-          60% 50% at 50% 60%,
+          70% 60% at 30% 40%,
           rgba(232, 200, 144, 0.1) 0%,
           transparent 70%
         );
       }
-      .panel {
+      .nf-text {
         position: relative;
         z-index: 2;
-        max-width: 520px;
+        flex: 0 1 480px;
+        min-width: 0;
       }
-      .mark {
-        width: 64px;
-        height: 64px;
-        display: block;
-        margin: 0 auto 26px;
-      }
-      .code {
+      .nf-code {
         margin: 0;
         font-family: var(--title-font);
         font-style: italic;
         font-weight: 500;
-        font-size: clamp(64px, 14vw, 104px);
+        font-size: clamp(72px, 12vw, 120px);
         line-height: 1;
         letter-spacing: -0.02em;
       }
-      .eyebrow {
+      .nf-eyebrow {
         margin: 14px 0 0;
         font-family: var(--meta-font);
         font-size: 10px;
@@ -104,14 +98,15 @@
         text-transform: uppercase;
         color: var(--dim);
       }
-      .msg {
+      .nf-msg {
         margin: 18px 0 0;
-        font-size: 13px;
+        max-width: 30em;
+        font-size: 14px;
         line-height: 1.75;
         letter-spacing: 0.02em;
         color: var(--dim);
       }
-      .back {
+      .nf-back {
         display: inline-flex;
         align-items: center;
         gap: 8px;
@@ -129,29 +124,32 @@
           background 0.15s,
           border-color 0.15s;
       }
-      .back:hover {
+      .nf-back:hover {
         background: rgba(255, 255, 255, 0.05);
         border-color: var(--accent);
       }
-      .back svg {
+      .nf-back svg {
         width: 12px;
         height: 12px;
       }
 
-      /* A frozen visualizer: the bars are here, the audio is not. */
-      .bars {
-        display: flex;
-        align-items: flex-end;
-        justify-content: center;
-        gap: 3px;
-        height: 46px;
-        width: min(320px, 70vw);
-        margin: 34px auto 0;
+      /* The record: the turntable is here, the track is not. */
+      .nf-art {
+        position: relative;
+        z-index: 1;
+        flex: 0 0 min(440px, 38vw);
+        width: min(440px, 38vw);
+        height: auto;
       }
-      .legal {
-        margin: 26px 0 0;
+      .nf-legal {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 22px;
+        margin: 0;
+        text-align: center;
       }
-      .legal button {
+      .nf-legal button {
         padding: 0;
         border: 0;
         background: none;
@@ -164,39 +162,43 @@
         text-underline-offset: 3px;
         cursor: pointer;
       }
-      .legal button:hover {
+      .nf-legal button:hover {
         color: var(--fg);
       }
-      .bars span {
-        flex: 1;
-        border-radius: 2px 2px 0 0;
-        background: linear-gradient(180deg, var(--bar-top), var(--bar-bottom));
-        opacity: 0.32;
+      @media (max-width: 860px) {
+        .nf {
+          flex-direction: column;
+          justify-content: flex-start;
+          padding-top: 56px;
+        }
+        .nf-art {
+          flex: none;
+          width: min(300px, 70vw);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .nf,
+        .nf * {
+          animation: none !important;
+          transition: none !important;
+        }
       }
     </style>
   </head>
   <body>
-    <div class="stage">
-      <div class="ambient" aria-hidden="true"></div>
+    <div class="nf">
+      <div class="nf-ambient" aria-hidden="true"></div>
 
-      <main class="panel">
-        <svg class="mark" viewBox="0 0 32 32" role="img" aria-label="AudiOptix">
-          <rect width="32" height="32" rx="6" fill="#0a0907" />
-          <path
-            transform="translate(5.30 0.03)"
-            d="M19 7v12.2a4.3 4.3 0 1 1-2-3.6V10l-6 1.6v9.6a4.3 4.3 0 1 1-2-3.6V9l10-2.6z"
-            fill="#e8c890"
-          />
-        </svg>
-
-        <p class="code">404</p>
-        <p class="eyebrow">Track not found</p>
-        <p class="msg">
+      <main class="nf-text">
+        <h1 class="nf-code">404</h1>
+        <p class="nf-eyebrow">Track not found</p>
+        <p class="nf-msg">
           Nothing is queued at this address. The page may have been renamed, or the link may have
           picked up a typo along the way.
         </p>
 
-        <a class="back" href=".">
+        <a class="nf-back" href=".">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -211,24 +213,108 @@
           </svg>
           Back to the player
         </a>
-
-        <div class="bars" aria-hidden="true">
-          <span style="height: 18%"></span><span style="height: 34%"></span
-          ><span style="height: 26%"></span> <span style="height: 52%"></span
-          ><span style="height: 41%"></span><span style="height: 68%"></span>
-          <span style="height: 47%"></span><span style="height: 83%"></span
-          ><span style="height: 61%"></span> <span style="height: 95%"></span
-          ><span style="height: 57%"></span><span style="height: 74%"></span>
-          <span style="height: 44%"></span><span style="height: 63%"></span
-          ><span style="height: 38%"></span> <span style="height: 49%"></span
-          ><span style="height: 29%"></span><span style="height: 36%"></span>
-          <span style="height: 22%"></span><span style="height: 15%"></span>
-        </div>
-        <p class="legal"><button type="button" data-consent-open>Cookie settings</button></p>
       </main>
+
+      <!-- A record with the needle lifted: nothing to play at this address. -->
+      <svg class="nf-art" viewBox="0 0 440 440" aria-hidden="true">
+        <defs>
+          <radialGradient id="nf-label" cx=".4" cy=".35" r=".8">
+            <stop offset="0" stop-color="#f3dcae" />
+            <stop offset="1" stop-color="#b78f4e" />
+          </radialGradient>
+          <linearGradient id="nf-sheen" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".12" />
+            <stop offset=".5" stop-color="#fff" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <ellipse cx="200" cy="398" rx="170" ry="14" fill="#000" opacity=".6" />
+        <circle cx="200" cy="230" r="172" fill="#100d09" stroke="#2c261c" stroke-width="2" />
+        <g fill="none" stroke="#2a241a">
+          <circle cx="200" cy="230" r="160.0" stroke-width="2" opacity="0.9" />
+          <circle cx="200" cy="230" r="155.6" stroke-width="1" opacity="0.5" />
+          <circle cx="200" cy="230" r="151.2" stroke-width="1" opacity="0.5" />
+          <circle cx="200" cy="230" r="146.8" stroke-width="1" opacity="0.5" />
+          <circle cx="200" cy="230" r="142.4" stroke-width="1" opacity="0.5" />
+          <circle cx="200" cy="230" r="138.0" stroke-width="2" opacity="0.9" />
+          <circle cx="200" cy="230" r="133.6" stroke-width="1" opacity="0.5" />
+          <circle cx="200" cy="230" r="129.2" stroke-width="1" opacity="0.5" />
+          <circle cx="200" cy="230" r="124.8" stroke-width="1" opacity="0.5" />
+          <circle cx="200" cy="230" r="120.4" stroke-width="1" opacity="0.5" />
+          <circle cx="200" cy="230" r="116.0" stroke-width="2" opacity="0.9" />
+          <circle cx="200" cy="230" r="111.6" stroke-width="1" opacity="0.5" />
+          <circle cx="200" cy="230" r="107.2" stroke-width="1" opacity="0.5" />
+          <circle cx="200" cy="230" r="102.8" stroke-width="1" opacity="0.5" />
+          <circle cx="200" cy="230" r="98.4" stroke-width="1" opacity="0.5" />
+          <circle cx="200" cy="230" r="94.0" stroke-width="2" opacity="0.9" />
+          <circle cx="200" cy="230" r="89.6" stroke-width="1" opacity="0.5" />
+          <circle cx="200" cy="230" r="85.2" stroke-width="1" opacity="0.5" />
+          <circle cx="200" cy="230" r="80.8" stroke-width="1" opacity="0.5" />
+          <circle cx="200" cy="230" r="76.4" stroke-width="1" opacity="0.5" />
+          <circle cx="200" cy="230" r="72.0" stroke-width="2" opacity="0.9" />
+          <circle cx="200" cy="230" r="67.6" stroke-width="1" opacity="0.5" />
+        </g>
+        <path d="M200 58a172 172 0 0 1 150 90l-150 82z" fill="url(#nf-sheen)" />
+        <path d="M60 330a172 172 0 0 1-20-80l160-20z" fill="url(#nf-sheen)" opacity=".6" />
+        <circle cx="200" cy="230" r="56" fill="url(#nf-label)" />
+        <circle cx="200" cy="230" r="56" fill="none" stroke="#6b4f22" stroke-width="2" />
+        <circle
+          cx="200"
+          cy="230"
+          r="46"
+          fill="none"
+          stroke="#6b4f22"
+          stroke-width="1"
+          opacity=".6"
+        />
+        <text
+          x="200"
+          y="264"
+          text-anchor="middle"
+          font-family="Cormorant Garamond, serif"
+          font-style="italic"
+          font-weight="500"
+          font-size="32"
+          fill="#2a1d08"
+        >
+          404
+        </text>
+        <circle cx="200" cy="222" r="5" fill="#0a0907" />
+        <path d="M178 238h44" stroke="#6b4f22" stroke-width="1" opacity=".6" />
+        <g stroke-linecap="round" fill="none">
+          <circle cx="386" cy="68" r="26" fill="#1a150d" stroke="#6b5a3a" stroke-width="3" />
+          <circle cx="386" cy="68" r="10" fill="#0a0907" stroke="#e8c890" stroke-width="2" />
+          <path d="M386 68L296 108L276 196" stroke="#cfc6b2" stroke-width="6" />
+          <path d="M296 108L286 56" stroke="#6b5a3a" stroke-width="10" />
+        </g>
+        <g transform="rotate(-18 276 200)">
+          <rect
+            x="262"
+            y="190"
+            width="30"
+            height="26"
+            rx="4"
+            fill="#2a251c"
+            stroke="#e8c890"
+            stroke-width="2"
+          />
+          <path d="M270 216v10" stroke="#e8c890" stroke-width="2" />
+        </g>
+        <text
+          x="330"
+          y="270"
+          font-family="JetBrains Mono, monospace"
+          font-size="11"
+          letter-spacing="3"
+          fill="#a39a89"
+        >
+          NO TRACK
+        </text>
+      </svg>
+
+      <p class="nf-legal"><button type="button" data-consent-open>Cookie settings</button></p>
     </div>
 
     <script src="measurement-id.js"></script>
-    <script src="consent.js" defer></script>
+    <script src="consent.js"></script>
   </body>
 </html>

@@ -1,17 +1,31 @@
 {
   "name": "AudiOptix",
   "short_name": "AudiOptix",
-  "description": "An evolving music visualizer that runs entirely in your browser.",
+  "description": "A browser music player with a live audio-spectrum visualizer. No uploads, no accounts.",
   "lang": "en",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "theme_color": "#0a0907",
   "background_color": "#0a0907",
-  "start_url": ".",
-  "scope": ".",
+  "theme_color": "#0a0907",
   "icons": [
-    { "src": "favicon/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "favicon/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "favicon/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

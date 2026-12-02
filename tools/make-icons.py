@@ -1,13 +1,13 @@
 """tools/make-icons.py
 
 Generates every raster brand asset from the single vector mark in tools/mark.py.
-Everything is written under public/favicon/, the folder the site serves:
+Everything is written under public/, the folder the site serves:
 
-  public/favicon/favicon.svg            vector, ink-centred on the rounded Noir tile
-  public/favicon/favicon.ico            16 / 32 / 48 embedded
-  public/favicon/apple-touch-icon.png   180x180, solid ground, ~10% padding
-  public/favicon/icon-192.png           manifest icon, ~6% padding
-  public/favicon/icon-512.png           manifest icon, ~6% padding
+  public/favicon.svg            vector, ink-centred on the rounded Noir tile
+  public/favicon.ico            16 / 32 / 48 embedded
+  public/apple-touch-icon.png   180x180, solid ground, ~10% padding
+  public/icon-192.png           manifest icon, ~6% padding
+  public/icon-512.png           manifest icon, ~6% padding
 
 The link-preview image (public/og-image.jpg) is not made here: run
 `npm run brand` for it.
@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mark import mark_polygon, mark_bbox, VIEW, CORNER_R, BG, FG  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "public", "favicon")
+OUT = os.path.join(ROOT, "public")
 
 # Noir palette, straight from THEMES.noir in player.jsx.
 C_BG = (10, 9, 7)
@@ -80,23 +80,23 @@ def main():
     os.makedirs(OUT, exist_ok=True)
 
     write_favicon_svg(os.path.join(OUT, "favicon.svg"))
-    print("public/favicon/favicon.svg")
+    print("public/favicon.svg")
 
     ico_sizes = [16, 32, 48]
     frames = [tile(s, 0.13, radius_frac=CORNER_R / VIEW) for s in ico_sizes]
     frames[0].save(os.path.join(OUT, "favicon.ico"), format="ICO",
                    sizes=[(s, s) for s in ico_sizes], append_images=frames[1:])
-    print("public/favicon/favicon.ico  (16/32/48)")
+    print("public/favicon.ico  (16/32/48)")
 
     # iOS masks its own corners and renders transparency as black: solid ground, 10% padding.
     tile(180, 0.10, radius_frac=None).convert("RGB").save(
         os.path.join(OUT, "apple-touch-icon.png"))
-    print("public/favicon/apple-touch-icon.png  180x180, solid ground, 10% padding")
+    print("public/apple-touch-icon.png  180x180, solid ground, 10% padding")
 
     for s in (192, 512):
         tile(s, 0.06, radius_frac=CORNER_R / VIEW).save(
             os.path.join(OUT, f"icon-{s}.png"))
-        print(f"public/favicon/icon-{s}.png  ~6% padding")
+        print(f"public/icon-{s}.png  ~6% padding")
 
 
 if __name__ == "__main__":

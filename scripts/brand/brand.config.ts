@@ -17,7 +17,7 @@ export default {
   primary: '#e8c898',
   secondary: '#a8743a',
   // The icon tile shown on the card.
-  icon: 'public/favicon/icon-512.png',
+  icon: 'public/icon-512.png',
   bodyFont: 'Inter',
   fonts: [
     {

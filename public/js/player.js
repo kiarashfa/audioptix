@@ -692,6 +692,7 @@ function Slider({
     }
   }, /*#__PURE__*/React.createElement("input", {
     type: "range",
+    "aria-label": label,
     min: min,
     max: max,
     step: step,
@@ -728,6 +729,7 @@ function SettingsDrawer({
     }
   }, "Settings"), /*#__PURE__*/React.createElement("button", {
     className: "sp-x",
+    "aria-label": "Close",
     onClick: onClose,
     style: {
       color: theme.dim
@@ -839,6 +841,9 @@ function SettingsDrawer({
     }
   }, "Mirror bars"), /*#__PURE__*/React.createElement("button", {
     className: `mini-toggle ${t.mirror ? 'on' : ''}`,
+    role: "switch",
+    "aria-checked": !!t.mirror,
+    "aria-label": "Mirror bars",
     onClick: () => setTweak('mirror', !t.mirror),
     style: {
       background: t.mirror ? theme.accent : theme.faint
@@ -883,6 +888,7 @@ function PlaylistDrawer({
     }
   }, "Queue · ", tracks.length), /*#__PURE__*/React.createElement("button", {
     className: "sp-x",
+    "aria-label": "Close",
     onClick: onClose,
     style: {
       color: theme.dim
@@ -1022,6 +1028,7 @@ function AboutDrawer({
     }
   }, "About"), /*#__PURE__*/React.createElement("button", {
     className: "sp-x",
+    "aria-label": "Close",
     onClick: onClose,
     style: {
       color: theme.dim
@@ -1885,6 +1892,7 @@ function App() {
     className: "vol-fill"
   }), /*#__PURE__*/React.createElement("input", {
     type: "range",
+    "aria-label": "Volume",
     min: 0,
     max: 1,
     step: 0.01,

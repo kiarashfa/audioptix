@@ -620,6 +620,7 @@ function Slider({ label, value, min, max, step, unit = '', onChange, theme, form
       >
         <input
           type="range"
+          aria-label={label}
           min={min}
           max={max}
           step={step}
@@ -650,7 +651,7 @@ function SettingsDrawer({ open, onClose, theme, t, setTweak }) {
         <span className="sp-eyebrow" style={{ fontFamily: theme.metaFont, color: theme.dim }}>
           Settings
         </span>
-        <button className="sp-x" onClick={onClose} style={{ color: theme.dim }}>
+        <button className="sp-x" aria-label="Close" onClick={onClose} style={{ color: theme.dim }}>
           <Icon.Close />
         </button>
       </header>
@@ -737,6 +738,9 @@ function SettingsDrawer({ open, onClose, theme, t, setTweak }) {
             </span>
             <button
               className={`mini-toggle ${t.mirror ? 'on' : ''}`}
+              role="switch"
+              aria-checked={!!t.mirror}
+              aria-label="Mirror bars"
               onClick={() => setTweak('mirror', !t.mirror)}
               style={{ background: t.mirror ? theme.accent : theme.faint }}
             >
@@ -779,7 +783,7 @@ function PlaylistDrawer({
         <span className="sp-eyebrow" style={{ fontFamily: theme.metaFont, color: theme.dim }}>
           Queue · {tracks.length}
         </span>
-        <button className="sp-x" onClick={onClose} style={{ color: theme.dim }}>
+        <button className="sp-x" aria-label="Close" onClick={onClose} style={{ color: theme.dim }}>
           <Icon.Close />
         </button>
       </header>
@@ -913,7 +917,7 @@ function AboutDrawer({ open, onClose, theme }) {
         <span className="sp-eyebrow" style={{ fontFamily: theme.metaFont, color: theme.dim }}>
           About
         </span>
-        <button className="sp-x" onClick={onClose} style={{ color: theme.dim }}>
+        <button className="sp-x" aria-label="Close" onClick={onClose} style={{ color: theme.dim }}>
           <Icon.Close />
         </button>
       </header>
@@ -1826,6 +1830,7 @@ function App() {
                     <div className="vol-fill" />
                     <input
                       type="range"
+                      aria-label="Volume"
                       min={0}
                       max={1}
                       step={0.01}

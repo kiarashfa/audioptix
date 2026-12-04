@@ -5,3 +5,5 @@
 # build tooling
 node_modules/
 __pycache__/
+tests/e2e/.results/
+tests/e2e/.report/

@@ -26,6 +26,8 @@ jobs:
 
       - run: npm ci
 
+      - run: npm run check
+
       # Transpiles public/js/player.jsx into public/js/player.js, the file the page loads.
       # The sitemap is committed, so it is not regenerated here.
       - name: Transpile the player

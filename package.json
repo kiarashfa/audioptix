@@ -14,12 +14,13 @@
     "brand": "node scripts/brand/brand.ts",
     "assets": "npm run fonts && npm run icons",
     "check-links": "node tools/check-links.mjs",
+    "check": "npm run format:check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:e2e": "playwright test --config tests/e2e/playwright.config.ts"
   },
   "engines": {
-    "node": ">=22.18.0"
+    "node": ">=26"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

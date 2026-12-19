@@ -852,7 +852,9 @@ function SettingsDrawer({
     style: {
       background: t.mirror ? theme.bg : theme.fg
     }
-  }))))));
+  })))), /*#__PURE__*/React.createElement("div", {
+    "data-install-slot": true
+  })));
 }
 
 // ──────────────────────────────────────────────────────────────────────

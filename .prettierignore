@@ -25,3 +25,7 @@ public/js/player.js
 
 # generated cookie bar (shared code)
 public/consent.js
+
+# generated or derived code (the offline standard)
+public/sw.js
+public/pwa.js

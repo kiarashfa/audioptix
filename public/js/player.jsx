@@ -748,6 +748,7 @@ function SettingsDrawer({ open, onClose, theme, t, setTweak }) {
             </button>
           </div>
         </div>
+        <div data-install-slot />
       </div>
     </aside>
   );

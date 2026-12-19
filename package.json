@@ -1,11 +1,11 @@
 {
   "name": "audioptix",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "AudiOptix, an evolving music visualizer that runs entirely in your browser.",
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
-    "build": "npm run js && npm run build:sitemap",
+    "build": "npm run js && npm run build:sitemap && npm run build:offline",
     "build:sitemap": "node scripts/make-sitemap.mjs public",
     "js": "babel public/js/player.jsx --out-file public/js/player.js",
     "watch": "babel public/js/player.jsx --out-file public/js/player.js --watch",
@@ -14,11 +14,13 @@
     "brand": "node scripts/brand/brand.ts",
     "assets": "npm run fonts && npm run icons",
     "check-links": "node tools/check-links.mjs",
-    "check": "npm run check:sitemap && npm run format:check",
+    "check": "npm run check:sitemap && npm run check:offline && npm run format:check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:e2e": "playwright test --config tests/e2e/playwright.config.ts",
-    "check:sitemap": "node scripts/make-sitemap.mjs public --check"
+    "check:sitemap": "node scripts/make-sitemap.mjs public --check",
+    "build:offline": "node scripts/offline/make-sw.mjs public",
+    "check:offline": "node scripts/offline/make-sw.mjs public --check"
   },
   "engines": {
     "node": ">=26"

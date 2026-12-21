@@ -959,7 +959,7 @@ function AboutDrawer({ open, onClose, theme }) {
             <p className="about-note" style={{ fontFamily: theme.metaFont, color: theme.dim }}>
               Questions about privacy? Open an issue on{' '}
               <a
-                href="https://github.com/kiarashfa/audioptix/issues"
+                href="https://github.com/kiarashfa/AudiOptix/issues"
                 target="_blank"
                 rel="noopener"
                 style={{ color: theme.accent }}

@@ -1,12 +1,12 @@
 import type { BrandConfig } from './brand.ts';
 
 /**
- * Social card of audioptix: the one image used for link previews and for the GitHub social preview.
+ * Social card of AudiOptix: the one image used for link previews and for the GitHub social preview.
  * Edit the values below and run `npm run brand`; the layout itself is in brand.ts.
  * Paths are relative to the folder that holds `public/`.
  */
 export default {
-  name: 'audioptix',
+  name: 'AudiOptix',
   // The wordmark as HTML. The families are the ones listed in `fonts`; an accent letter is a coloured span.
   wordmark: `<span style="font-family:Cormorant;font-style:italic;font-weight:500">AudiOptix</span>`,
   wordmarkSize: 150,

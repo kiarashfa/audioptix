@@ -144,7 +144,7 @@
   }
 }
 
-/* audioptix: the install row sits at the end of the Settings drawer, in the drawer's own colors. */
+/* AudiOptix: the install row sits at the end of the Settings drawer, in the drawer's own colors. */
 .sp-body .pwa-install {
   color: inherit;
   font-family: 'JetBrains Mono', ui-monospace, monospace;

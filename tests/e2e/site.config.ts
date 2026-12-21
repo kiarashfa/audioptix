@@ -1,7 +1,7 @@
 import { defineSite } from './standards/site.ts';
 
 export default defineSite({
-  name: 'audioptix',
+  name: 'AudiOptix',
   dir: 'public',
-  base: '/audioptix/',
+  base: '/AudiOptix/',
 });

@@ -1,4 +1,4 @@
-// Where audioptix shows installing (the shared offline suite tests the behavior itself): a row at the end
+// Where AudiOptix shows installing (the shared offline suite tests the behavior itself): a row at the end
 // of the Settings drawer, on a computer and on a phone.
 import type { Page } from '@playwright/test';
 import { expect, test } from './standards/fixtures.ts';

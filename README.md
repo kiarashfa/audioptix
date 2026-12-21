@@ -1,14 +1,14 @@
 <p>
-  <a href="https://kiarashfa.github.io/audioptix/">
+  <a href="https://kiarashfa.github.io/AudiOptix/">
     <img src="public/og-image.jpg" alt="AudiOptix: Your music, in motion." width="100%">
   </a>
 </p>
 
 <div align="center">
 
-[![Live site](https://img.shields.io/badge/Live_site-kiarashfa.github.io%2Faudioptix-e8c898?style=for-the-badge)](https://kiarashfa.github.io/audioptix/) [![Donate with PayPal](https://img.shields.io/badge/Donate_on_PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?hosted_button_id=S3BD5XFBMMWSJ) [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/kiarashfa)
+[![Live site](https://img.shields.io/badge/Live_site-kiarashfa.github.io%2FAudiOptix-e8c898?style=for-the-badge)](https://kiarashfa.github.io/AudiOptix/) [![Donate with PayPal](https://img.shields.io/badge/Donate_on_PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?hosted_button_id=S3BD5XFBMMWSJ) [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/kiarashfa)
 
-![Website status](https://img.shields.io/website?url=https%3A%2F%2Fkiarashfa.github.io%2Faudioptix%2F&label=website&style=flat) ![Deployment](https://img.shields.io/github/deployments/kiarashfa/audioptix/github-pages?style=flat) ![Last commit](https://img.shields.io/github/last-commit/kiarashfa/audioptix?style=flat) ![Commit activity](https://img.shields.io/github/commit-activity/y/kiarashfa/audioptix?style=flat) ![Created](https://img.shields.io/github/created-at/kiarashfa/audioptix?style=flat) ![Stars](https://img.shields.io/github/stars/kiarashfa/audioptix?style=flat)
+![Website status](https://img.shields.io/website?url=https%3A%2F%2Fkiarashfa.github.io%2FAudiOptix%2F&label=website&style=flat) ![Deployment](https://img.shields.io/github/deployments/kiarashfa/AudiOptix/github-pages?style=flat) ![Last commit](https://img.shields.io/github/last-commit/kiarashfa/AudiOptix?style=flat) ![Commit activity](https://img.shields.io/github/commit-activity/y/kiarashfa/AudiOptix?style=flat) ![Created](https://img.shields.io/github/created-at/kiarashfa/AudiOptix?style=flat) ![Stars](https://img.shields.io/github/stars/kiarashfa/AudiOptix?style=flat)
 
 </div>
 

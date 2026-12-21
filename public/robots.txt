@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kiarashfa.github.io/audioptix/sitemap-index.xml
+Sitemap: https://kiarashfa.github.io/AudiOptix/sitemap-index.xml

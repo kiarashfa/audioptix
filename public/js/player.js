@@ -1088,7 +1088,7 @@ function AboutDrawer({
       color: theme.dim
     }
   }, "Questions about privacy? Open an issue on", ' ', /*#__PURE__*/React.createElement("a", {
-    href: "https://github.com/kiarashfa/audioptix/issues",
+    href: "https://github.com/kiarashfa/AudiOptix/issues",
     target: "_blank",
     rel: "noopener",
     style: {

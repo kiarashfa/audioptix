@@ -10,7 +10,6 @@
     "js": "babel public/js/player.jsx --out-file public/js/player.js",
     "watch": "babel public/js/player.jsx --out-file public/js/player.js --watch",
     "fonts": "node tools/fetch-fonts.mjs",
-    "icons": "python tools/make-icons.py",
     "brand": "node scripts/brand/brand.ts",
     "assets": "npm run fonts && npm run icons",
     "check-links": "node tools/check-links.mjs",

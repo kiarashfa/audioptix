@@ -122,55 +122,16 @@ function roundRect(ctx, x, y, w, h, r) {
 
 // ──────────────────────────────────────────────────────────────────────
 // Dynamic favicon: fixed palette, theme-independent.
-// • When idle/paused: static eighth-note monogram on dark ground.
+// • When idle/paused: favicon.svg, the same file index.html links.
 // • When playing: 5 frequency bars sampled from the shared analyser,
 //   throttled to ~12 fps to keep the cost negligible.
 const FAVICON = {
   size: 32, // canvas resolution (browsers display at 16, this gives HiDPI headroom)
-  bg: '#0a0907',
+  bg: '#2c1a11',
   fg: '#e8c890',
   bars: 5,
   fps: 12,
 };
-
-// The AudiOptix mark, flattened to a polygon in the 32x32 icon viewport.
-// Generated from tools/mark.py, so the tab icon, favicon.svg and the PNG icon
-// set are all cut from the same geometry.
-const MARK_POINTS = [
-  19.0, 7.0, 19.0, 19.2, 18.9, 20.14, 18.6, 21.04, 18.12, 21.85, 17.46, 22.53, 16.68, 23.05, 15.79,
-  23.39, 14.86, 23.53, 13.92, 23.46, 13.01, 23.19, 12.19, 22.72, 11.49, 22.09, 10.94, 21.32, 10.58,
-  20.45, 10.41, 19.52, 10.45, 18.58, 10.7, 17.66, 11.14, 16.83, 11.75, 16.11, 12.5, 15.54, 13.36,
-  15.15, 14.29, 14.95, 15.23, 14.97, 16.15, 15.19, 17.0, 15.6, 17.0, 10.0, 11.0, 11.6, 11.0, 21.2,
-  10.9, 22.14, 10.6, 23.04, 10.12, 23.85, 9.46, 24.53, 8.68, 25.05, 7.79, 25.39, 6.86, 25.53, 5.92,
-  25.46, 5.01, 25.19, 4.19, 24.72, 3.49, 24.09, 2.94, 23.32, 2.58, 22.45, 2.41, 21.52, 2.45, 20.58,
-  2.7, 19.66, 3.14, 18.83, 3.75, 18.11, 4.5, 17.54, 5.36, 17.15, 6.29, 16.95, 7.23, 16.97, 8.15,
-  17.19, 9.0, 17.6, 9.0, 9.0, 19.0, 6.4,
-];
-const MARK_INK = { x: 2.41, y: 6.4, w: 16.59, h: 19.13 };
-
-function drawFaviconMonogram(ctx, s) {
-  ctx.clearRect(0, 0, s, s);
-  // Rounded background tile
-  ctx.fillStyle = FAVICON.bg;
-  roundRect(ctx, 0, 0, s, s, s * 0.18);
-  ctx.fill();
-  // Mark, ink-centred with ~13% padding to match favicon.ico
-  const pad = 0.13,
-    box = s * (1 - pad * 2);
-  const k = Math.min(box / MARK_INK.w, box / MARK_INK.h);
-  const ox = s / 2 - (MARK_INK.x + MARK_INK.w / 2) * k;
-  const oy = s / 2 - (MARK_INK.y + MARK_INK.h / 2) * k;
-  ctx.fillStyle = FAVICON.fg;
-  ctx.beginPath();
-  for (let i = 0; i < MARK_POINTS.length; i += 2) {
-    const x = MARK_POINTS[i] * k + ox,
-      y = MARK_POINTS[i + 1] * k + oy;
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.closePath();
-  ctx.fill();
-}
 
 function drawFaviconBars(ctx, s, levels) {
   ctx.clearRect(0, 0, s, s);
@@ -198,6 +159,7 @@ function useFavicon(analyser, isPlaying) {
   const smoothRef = React.useRef(null);
   const rafRef = React.useRef(null);
   const lastDrawRef = React.useRef(0);
+  const idleHrefRef = React.useRef(null);
 
   // Set up canvas once
   if (!canvasRef.current && typeof document !== 'undefined') {
@@ -215,17 +177,24 @@ function useFavicon(analyser, isPlaying) {
     link.href = canvasRef.current.toDataURL('image/png');
   }, []);
 
+  const showLogo = React.useCallback(() => {
+    const link = document.getElementById('favicon');
+    if (!link) return;
+    if (idleHrefRef.current === null) idleHrefRef.current = link.getAttribute('href');
+    link.type = 'image/svg+xml';
+    link.href = idleHrefRef.current;
+  }, []);
+
   React.useEffect(() => {
     if (!canvasRef.current) return;
     const ctx = canvasRef.current.getContext('2d');
     const s = FAVICON.size;
 
-    // Always reset to monogram when not playing or no analyser yet
+    // Always back to the logo when not playing or no analyser yet
     if (!isPlaying || !analyser) {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
-      drawFaviconMonogram(ctx, s);
-      pushToTab();
+      showLogo();
       return;
     }
 
@@ -267,7 +236,7 @@ function useFavicon(analyser, isPlaying) {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     };
-  }, [analyser, isPlaying, pushToTab]);
+  }, [analyser, isPlaying, pushToTab, showLogo]);
 }
 
 function pictureToDataUrl(picture) {
@@ -1103,7 +1072,7 @@ function App() {
 
   const current = currentIndex >= 0 && currentIndex < tracks.length ? tracks[currentIndex] : null;
 
-  // Dynamic tab favicon: monogram when idle, animated bars when playing.
+  // Dynamic tab favicon: the logo when idle, animated bars when playing.
   useFavicon(analyser, isPlaying);
 
   useEffect(() => {
